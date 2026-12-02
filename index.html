@@ -493,8 +493,8 @@ footer p { margin: 0 0 10px; }
     for (var i = 0; i < 10; i++) {
       var v = daily[i];
       var h = v == null ? 2 : Math.max(2, Math.round((v / max) * 52));
-      var c = v == null || v < 0.5 ? " none" : v >= 6 ? " big" : "";
-      html += '<div class="day"><span class="dv">' + (v != null && v >= 0.5 ? fmt(v) : "") + '</span>' +
+      var c = v == null || v < 0.05 ? " none" : v >= 6 ? " big" : "";
+      html += '<div class="day"><span class="dv">' + (v != null && v >= 0.05 ? fmt(v) : "") + '</span>' +
         '<span class="bar' + c + '" style="height:' + h + 'px"></span><span class="dl">' + labels[i] + "</span></div>";
     }
     return '<div class="strip" aria-label="Daily snowfall, next 10 days">' + html + "</div>";

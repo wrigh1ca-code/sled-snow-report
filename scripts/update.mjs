@@ -264,6 +264,20 @@ async function loadForecast(zone) {
     }
     result.daily.push(r1(mean(vals)));
   }
+  // Make the headline totals equal the sum of the bars, so the strip and the
+  // 24-hr / 7-day / 10-day numbers always agree. The model range is kept, but
+  // widened if needed so it still contains the headline number.
+  const sumDays = (n) => {
+    const v = result.daily.slice(0, n).filter((x) => x !== null);
+    return v.length ? r1(v.reduce((a, b) => a + b, 0)) : null;
+  };
+  for (const [k, n] of [["d1", 1], ["d7", 7], ["d10", 10]]) {
+    const total = sumDays(n);
+    if (!result[k] || total === null) continue;
+    result[k].in = total;
+    result[k].low = Math.min(result[k].low, total);
+    result[k].high = Math.max(result[k].high, total);
+  }
   result.startsAt = times[start] ? times[start] + "Z" : null;
   result.fetchedAt = new Date().toISOString();
   return result;
