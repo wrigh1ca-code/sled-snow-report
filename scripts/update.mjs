@@ -28,11 +28,17 @@ async function getJSON(url, tries = 4) {
         const body = (await r.text().catch(() => "")).slice(0, 200);
         // Rate limited (busy shared servers): back off much longer before retrying.
         if (r.status === 429 || r.status >= 500) wait = 15000 * i;
+        // A daily quota won't reset in a few minutes, so retrying only burns the run's time.
+        if (r.status === 429 && /daily|hourly|limit exceeded/i.test(body)) {
+          const err = new Error(`HTTP 429 from ${new URL(url).host}: ${body}`);
+          err.quota = true;
+          throw err;
+        }
         throw new Error(`HTTP ${r.status} from ${new URL(url).host}${body ? ": " + body : ""}`);
       }
       return await r.json();
     } catch (e) {
-      if (i >= tries) throw e;
+      if (e.quota || i >= tries) throw e;
       await new Promise((res) => setTimeout(res, wait));
     }
   }
@@ -418,9 +424,15 @@ async function main() {
 
   const out = [];
   let freshForecasts = 0;
+  let forecastQuotaHit = false; // once Open-Meteo says the quota is used up, stop asking this run
   for (const { zone, station } of picks) {
     let forecast = null;
-    try { forecast = await loadForecast(zone); freshForecasts++; } catch (e) { console.error(`Forecast failed for ${zone.name}:`, e.message); }
+    if (!forecastQuotaHit) {
+      try { forecast = await loadForecast(zone); freshForecasts++; } catch (e) {
+        console.error(`Forecast failed for ${zone.name}:`, e.message);
+        if (e.quota) { forecastQuotaHit = true; console.error("Open-Meteo quota used up: keeping previous forecasts for the rest of this run."); }
+      }
+    }
     if (!forecast && prev[zone.id]?.forecast && Date.now() - Date.parse(prev[zone.id].at) < FORECAST_MAX_AGE_H * 3600000) {
       forecast = { ...prev[zone.id].forecast, fetchedAt: prev[zone.id].at, stale: true };
       console.error(`  -> keeping the previous forecast for ${zone.name} from ${prev[zone.id].at}`);
