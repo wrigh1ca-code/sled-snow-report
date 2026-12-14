@@ -152,11 +152,12 @@ select { font: 600 1rem var(--font-body); padding: 8px 10px; border-radius: 8px;
 .st { display: inline-block; font-family: var(--font-display); font-style: normal; font-weight: 800; font-size: .95rem; letter-spacing: .08em; padding: 1px 8px; border-radius: 5px; background: var(--ink); color: var(--bg); vertical-align: 6px; margin-left: 8px; }
 .zarea { color: var(--muted); font-size: 1rem; margin: 0; }
 .elev { font-family: var(--font-display); font-weight: 700; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--marker-ink); }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; min-width: 0; }
 .stat { display: flex; flex-direction: column; gap: 2px; padding-left: 12px; border-left: 3px solid var(--line); }
 .stat.base { border-left-color: var(--ink); }
+.stat.past { border-left-color: var(--muted); border-left-style: dashed; }
 .lbl { font-family: var(--font-display); font-weight: 700; font-size: .95rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.num { font-family: var(--font-display); font-weight: 800; font-size: 2.8rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 3.2vw, 2.8rem); line-height: 1; font-variant-numeric: tabular-nums; }
 .num small { font-size: 1.1rem; font-weight: 600; color: var(--muted); margin-left: 2px; }
 .num.zero { color: var(--muted); }
 .num.good { color: var(--ice); }
@@ -234,7 +235,12 @@ footer p { margin: 0 0 10px; }
 }
 @media (max-width: 460px) {
   body { font-size: 17px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  /* Row 1: what's on the ground (base, past 48 hr). Row 2: the three forecasts. */
+  .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 14px; }
+  .stat { grid-column: span 2; }
+  .stat.base, .stat.past { grid-column: span 3; }
+  .stat .lbl { letter-spacing: .04em; white-space: nowrap; }
+  .deep-tag .pow { display: none; }
   .num { font-size: 2.5rem; }
   .strip { gap: 3px; }
   .dv { font-size: .72rem; }
@@ -346,8 +352,8 @@ footer p { margin: 0 0 10px; }
   <div class="safety"><span class="diamond" aria-hidden="true"></span><span>Fresh snow loads slopes. Check avalanche danger before every ride at <a href="https://avalanche.org" target="_blank" rel="noopener">avalanche.org</a>.</span></div>
 
   <footer>
-    <p><strong>Snowfall forecast</strong> is built from the high-elevation riding spots in each zone, not the trailhead town. Each spot gets its own forecast at its riding elevation from three weather models (<span id="models">GFS, ECMWF and GEM</span>). The zone number is the average across spots and models. The range under a number shows how far apart the models are; a wide range means low confidence. Models assume fairly dense snow, so cold, dry storms often deliver more than shown.</p>
-    <p><strong>Snow depth</strong> is the latest daily reading from the SNOTEL station that best matches each zone's riding spots. Its elevation and distance are on each row.</p>
+    <p><strong>Snowfall forecast</strong> is built from the high-elevation riding spots in each zone, not the trailhead town. Each spot gets its own forecast at its riding elevation from four weather models (<span id="models">ECMWF, ECMWF AI, GFS and GEM</span>). Snow amounts are worked out from each model's forecast water and temperature: about 10 inches of snow per inch of water near freezing, up to 17 in cold air, the way mountain forecasters do it. The zone number is the average across spots and models; the "10-day by model" line shows each model on its own. The range under a number shows how far apart the models are; a wide range means low confidence.</p>
+    <p><strong>Snow depth</strong> and <strong>past 48 hours</strong> come from the SNOTEL station that best matches each zone's riding spots. Its elevation is on each row. New snow settles as it sits, so the 48-hour number can read a little under what actually fell.</p>
     <p>Data: <a href="https://www.nrcs.usda.gov/resources/data-and-reports/snow-and-climate-monitoring" target="_blank" rel="noopener">USDA NRCS SNOTEL</a> · <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Updated every 3 hours.</p>
   </footer>
 </main>
@@ -465,10 +471,10 @@ footer p { margin: 0 0 10px; }
     return Math.round(h / 24) + " days ago";
   }
 
-  function stat(label, n, extra, isBase) {
+  function stat(label, n, extra, isBase, kind) {
     var c = isBase ? (n == null ? "zero" : "") : cls(n);
-    var tag = !isBase && n != null && n >= 12 ? '<span class="deep-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l1-3.5-3.5-1M20 13.5l-1 3.5 3.5 1M4 13.5l1 3.5-3.5 1M20 10.5l-1-3.5 3.5-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>DEEP POW</span>' : "";
-    return '<div class="stat' + (isBase ? " base" : "") + '"><span class="lbl">' + label + '</span>' +
+    var tag = !isBase && n != null && n >= 12 ? '<span class="deep-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2M4 10.5l1-3.5-3.5-1M20 13.5l-1 3.5 3.5 1M4 13.5l1 3.5-3.5 1M20 10.5l-1-3.5 3.5-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>DEEP<span class="pow"> POW</span></span>' : "";
+    return '<div class="stat' + (isBase ? " base" : "") + (kind ? " " + kind : "") + '"><span class="lbl">' + label + '</span>' +
       '<span class="num ' + c + '">' + fmt(n) + (n == null ? "" : "<small>in</small>") + '</span>' +
       (extra ? '<span class="sub">' + extra + "</span>" : "") + tag + "</div>";
   }
@@ -543,6 +549,14 @@ footer p { margin: 0 0 10px; }
     }).join("") + "</div>";
   }
 
+  function modelsLine(z) {
+    var bm = (z.forecast && z.forecast.byModel) || [];
+    if (bm.length < 2) return "";
+    return '<div class="spots"><span class="spots-lbl">10-day by model</span>' + bm.map(function (m) {
+      return '<span class="spot">' + esc(m.model) + ' <b>' + fmt(m.d10) + '″</b></span>';
+    }).join("") + "</div>";
+  }
+
   function zoneRow(z) {
     var s = z.snow, st = z.station;
     var spots = z.spots || [];
@@ -563,10 +577,11 @@ footer p { margin: 0 0 10px; }
       (c ? '<span class="zmini" aria-hidden="true">' + stateMap(z.state, c, false, z.id) + "</span>" : "") + "</div>" +
       '<div class="stats">' +
         stat("Base now", s ? s.depthIn : null, change, true) +
+        stat("Past 48 hr", s && s.new48hIn != null ? s.new48hIn : null, s && s.new48hIn != null ? "new snow" : "", false, "past") +
         stat("Next 24 hr", fval(z, "d1"), range(z, "d1")) +
         stat("7 days", fval(z, "d7"), range(z, "d7")) +
         stat("10 days", fval(z, "d10"), range(z, "d10")) +
-      "</div>" + strip(z) + spotsLine(z) +
+      "</div>" + strip(z) + spotsLine(z) + modelsLine(z) +
       accessRow(z) +
       '<div class="meta">' + meta.map(function (m) { return "<span>" + m + "</span>"; }).join("") + "</div></article>" +
       (c ? '<aside class="zmap" aria-label="Where ' + esc(z.name) + ' is in ' + STATE_NAMES[z.state] + '">' +

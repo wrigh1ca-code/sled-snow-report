@@ -1,6 +1,6 @@
 // Sled Snow Report updater.
 // Pulls current snow depth from NRCS SNOTEL and forecast snowfall from
-// Open-Meteo (GFS, ECMWF and Canadian GEM models), then writes
+// Open-Meteo (GFS, ECMWF, ECMWF AI and Canadian GEM models), then writes
 // data/conditions.json for the website. Run with Node 20+:  node scripts/update.mjs
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -9,13 +9,14 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const AWDB = "https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1";
-const MODELS = ["gfs_seamless", "ecmwf_ifs025", "gem_seamless"];
-const MODEL_LABEL = { gfs_seamless: "GFS (US)", ecmwf_ifs025: "ECMWF (Euro)", gem_seamless: "GEM (Canada)" };
+const MODELS = ["ecmwf_ifs025", "ecmwf_aifs025_single", "gfs_seamless", "gem_seamless"];
+const MODEL_LABEL = { ecmwf_ifs025: "ECMWF (Euro)", ecmwf_aifs025_single: "ECMWF AI", gfs_seamless: "GFS (US)", gem_seamless: "GEM (Canada)" };
+const MODEL_SHORT = { ecmwf_ifs025: "Euro", ecmwf_aifs025_single: "Euro AI", gfs_seamless: "GFS", gem_seamless: "Canada" };
 const TOMER_CHANNEL = "UCb8JPkld8YoOd2n6qAZ2aoQ";
 const STATES = ["MT", "WY", "ID", "UT", "CO"];
 const UA = { "User-Agent": "sled-snow-report/1.0 (snowmobile conditions site)" };
 
-const CM_TO_IN = 0.393701;
+const MM_PER_IN = 25.4;
 const M_PER_FT = 0.3048;
 
 async function getJSON(url, tries = 4) {
@@ -124,7 +125,7 @@ const HOURLY_MAX_AGE_H = 12; // older than this, fall back to the daily value
 
 async function loadHourlyDepth(triplets) {
   const now = new Date();
-  const begin = new Date(now.getTime() - 2 * 86400000);
+  const begin = new Date(now.getTime() - 3 * 86400000);
   const end = new Date(now.getTime() + 86400000);
   const out = {};
   for (let i = 0; i < triplets.length; i += 10) {
@@ -156,6 +157,17 @@ function hourlyAt(hourly, at, windowH = 6) {
   return median(near.slice(-3).map((v) => v.value));
 }
 
+// New snow over the past 48 hours, measured at the SNOTEL station: today's depth
+// minus the lowest depth in the window (so settling before a storm doesn't hide
+// it). Fresh snow also settles, so this can read a little under the true total.
+function newSnow48(hourly, latestT, now) {
+  const from = latestT - 48 * 3600000;
+  const pts = hourly.filter((v) => v.t >= from - 30 * 60000 && v.t <= latestT + 30 * 60000);
+  if (!pts.length || pts[0].t > from + 6 * 3600000) return null; // not enough history
+  const smooth = pts.map((_, i) => median(pts.slice(Math.max(0, i - 1), i + 2).map((v) => v.value)));
+  return Math.max(0, Math.round(now - Math.min(...smooth)));
+}
+
 function summarizeDepth(series, hourly = []) {
   const snwd = series?.SNWD || [];
   const wteq = series?.WTEQ || [];
@@ -177,6 +189,7 @@ function summarizeDepth(series, hourly = []) {
       source: "hourly",
       change24hIn: dayAgo === null ? null : Math.round(now - dayAgo),
       change7dIn: d7 === undefined ? null : Math.round(now - d7),
+      new48hIn: newSnow48(hourly, latest.t, now),
       sweIn,
     };
   }
@@ -186,13 +199,16 @@ function summarizeDepth(series, hourly = []) {
   const last = snwd[snwd.length - 1];
   const daysBack = (n) => isoDate(new Date(new Date(last.date + "T12:00:00Z").getTime() - n * 86400000));
   const d1 = dailyOn(daysBack(1));
+  const d2 = dailyOn(daysBack(2));
   const d7 = dailyOn(daysBack(7));
+  const prior = [d1, d2].filter((v) => v !== undefined);
   return {
     depthIn: Math.max(0, Math.round(last.value)),
     asOf: last.date,
     source: "daily",
     change24hIn: d1 === undefined ? null : Math.round(last.value - d1),
     change7dIn: d7 === undefined ? null : Math.round(last.value - d7),
+    new48hIn: prior.length === 2 ? Math.max(0, Math.round(last.value - Math.min(...prior))) : null,
     sweIn,
   };
 }
@@ -203,12 +219,42 @@ const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 const r1 = (n) => (n === null ? null : Math.round(n * 10) / 10);
 const WINDOWS = { d1: 24, d7: 168, d10: 240 };
 
-// Sum one model's hourly snowfall over a window. Returns inches, or null if
-// the model doesn't cover (nearly) the whole window.
+// Snow-to-liquid ratio from the air temperature at riding elevation (°C).
+// The forecast service's own snowfall number assumes about 7 inches of snow per
+// inch of water all the time, which is right for wet coastal snow but far too low
+// for cold Rockies storms. Typical mountain values: ~10:1 near freezing, rising to
+// ~17:1 in cold air. Capped there, because very cold air makes small, dense flakes.
+function snowRatio(t) {
+  if (t >= 0) return 10;
+  if (t >= -4) return 10 + (-t / 4) * 3;          // 10 -> 13
+  if (t >= -10) return 13 + ((-t - 4) / 6) * 4;   // 13 -> 17
+  return 17;
+}
+// Share of precipitation falling as snow: all snow at or below 0.5°C, all rain
+// at 2.5°C and above, a mix in between.
+const snowShare = (t) => (t <= 0.5 ? 1 : t >= 2.5 ? 0 : (2.5 - t) / 2);
+
+// One model's hourly snowfall in inches at one spot, from its precipitation (mm
+// of water) and temperature. If a model hour has no precipitation or temperature
+// but does have the service's snowfall (cm), fall back to that at 10:1.
+function hourlySnowIn(h, m) {
+  const p = h?.[`precipitation_${m}`], t = h?.[`temperature_2m_${m}`], sf = h?.[`snowfall_${m}`];
+  const n = Math.max(p?.length || 0, sf?.length || 0);
+  const out = new Array(n).fill(null);
+  for (let i = 0; i < n; i++) {
+    const pi = p?.[i], ti = t?.[i], si = sf?.[i];
+    if (pi != null && ti != null) out[i] = (pi * snowShare(ti) * snowRatio(ti)) / MM_PER_IN;
+    else if (si != null) out[i] = (si / 0.7) * 10 / MM_PER_IN;
+  }
+  return out;
+}
+
+// Sum hourly snowfall (inches) over a window. Returns null if the model doesn't
+// cover (nearly) the whole window.
 function windowSum(series, start, hrs, minShare = 0.9) {
   if (!Array.isArray(series)) return null;
   const valid = series.slice(start, start + hrs).filter((v) => v !== null && v !== undefined);
-  return valid.length >= hrs * minShare ? valid.reduce((a, b) => a + b, 0) * CM_TO_IN : null;
+  return valid.length >= hrs * minShare ? valid.reduce((a, b) => a + b, 0) : null;
 }
 
 // One request per zone: Open-Meteo takes a list of points, each with its own
@@ -219,20 +265,27 @@ async function loadForecast(zone) {
     `https://api.open-meteo.com/v1/forecast?latitude=${spots.map((s) => s.lat).join(",")}` +
     `&longitude=${spots.map((s) => s.lon).join(",")}` +
     `&elevation=${spots.map((s) => Math.round(s.elevFt * M_PER_FT)).join(",")}` +
-    `&hourly=snowfall&models=${MODELS.join(",")}&forecast_days=11&timezone=GMT`;
+    `&hourly=precipitation,temperature_2m,snowfall&models=${MODELS.join(",")}&forecast_days=11&timezone=GMT`;
   let data = await getJSON(url);
   if (!Array.isArray(data)) data = [data];
+  return summarizeForecast(spots, data);
+}
 
+// Kept separate from the download so it can be tested on saved data.
+function summarizeForecast(spots, data) {
   const nowHour = new Date().toISOString().slice(0, 13); // "YYYY-MM-DDTHH"
   const times = data[0]?.hourly?.time || [];
   let start = times.findIndex((t) => t.slice(0, 13) >= nowHour);
   if (start < 0) start = 0;
 
+  // snowIn[spotIndex][model] = hourly inches of snow
+  const snowIn = data.map((loc) => Object.fromEntries(MODELS.map((m) => [m, hourlySnowIn(loc.hourly, m)])));
+
   // perSpotModel[spotIndex][model][window] = inches
-  const perSpotModel = data.map((loc) => {
+  const perSpotModel = snowIn.map((bySpot) => {
     const out = {};
     for (const m of MODELS) {
-      const series = loc.hourly?.[`snowfall_${m}`];
+      const series = bySpot[m];
       out[m] = {};
       for (const [k, hrs] of Object.entries(WINDOWS)) out[m][k] = windowSum(series, start, hrs);
     }
@@ -247,6 +300,13 @@ async function loadForecast(zone) {
     result[k] = { in: r1(mean(modelZone)), low: r1(Math.min(...modelZone)), high: r1(Math.max(...modelZone)), models: modelZone.length };
   }
 
+  // Each model's zone total, so a big storm in one model isn't hidden by the average.
+  result.byModel = MODELS.map((m) => {
+    const o = { model: MODEL_SHORT[m] };
+    for (const k of Object.keys(WINDOWS)) o[k] = r1(mean(perSpotModel.map((p) => p[m][k]).filter((v) => v !== null)));
+    return o;
+  }).filter((o) => o.d10 !== null);
+
   // Per-spot consensus (average of models) for the breakdown line.
   result.spots = spots.map((s, i) => {
     const o = { name: s.name, elevFt: s.elevFt };
@@ -258,8 +318,8 @@ async function loadForecast(zone) {
   result.daily = [];
   for (let d = 0; d < 10; d++) {
     const vals = [];
-    for (const loc of data) for (const m of MODELS) {
-      const v = windowSum(loc.hourly?.[`snowfall_${m}`], start + d * 24, 24, 0.8);
+    for (const bySpot of snowIn) for (const m of MODELS) {
+      const v = windowSum(bySpot[m], start + d * 24, 24, 0.8);
       if (v !== null) vals.push(v);
     }
     result.daily.push(r1(mean(vals)));
@@ -401,4 +461,7 @@ async function main() {
   console.log(snotelOk ? "Wrote data/conditions.json" : "Wrote data/conditions.json (SNOTEL down: snow depths are from the last good pull)");
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+export { summarizeForecast, snowRatio, newSnow48 };
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  main().catch((e) => { console.error(e); process.exit(1); });
+}
