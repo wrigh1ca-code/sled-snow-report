@@ -232,6 +232,14 @@ function snowRatio(t) {
 }
 // Share of precipitation falling as snow: all snow at or below 0.5°C, all rain
 // at 2.5°C and above, a mix in between.
+// Backtest correction. Scored against SNOTEL for Dec 2025 - Mar 2026, the raw
+// numbers above ran about 1.5x the measured depth gain (light snows mostly
+// settle away), while big storms came in close. Scaling to 80% made totals match
+// and still caught most big storms. Each zone's snowFactor in zones.json refines
+// this (e.g. higher at Wolf Creek, where the models ran dry). Applied to every
+// forecast number on the site.
+const DEFAULT_SNOW_FACTOR = 0.8;
+
 const snowShare = (t) => (t <= 0.5 ? 1 : t >= 2.5 ? 0 : (2.5 - t) / 2);
 
 // One model's hourly snowfall in inches at one spot, from its precipitation (mm
@@ -268,18 +276,18 @@ async function loadForecast(zone) {
     `&hourly=precipitation,temperature_2m,snowfall&models=${MODELS.join(",")}&forecast_days=11&timezone=GMT`;
   let data = await getJSON(url);
   if (!Array.isArray(data)) data = [data];
-  return summarizeForecast(spots, data);
+  return summarizeForecast(spots, data, zone.snowFactor ?? DEFAULT_SNOW_FACTOR);
 }
 
 // Kept separate from the download so it can be tested on saved data.
-function summarizeForecast(spots, data) {
+function summarizeForecast(spots, data, factor = DEFAULT_SNOW_FACTOR) {
   const nowHour = new Date().toISOString().slice(0, 13); // "YYYY-MM-DDTHH"
   const times = data[0]?.hourly?.time || [];
   let start = times.findIndex((t) => t.slice(0, 13) >= nowHour);
   if (start < 0) start = 0;
 
   // snowIn[spotIndex][model] = hourly inches of snow
-  const snowIn = data.map((loc) => Object.fromEntries(MODELS.map((m) => [m, hourlySnowIn(loc.hourly, m)])));
+  const snowIn = data.map((loc) => Object.fromEntries(MODELS.map((m) => [m, hourlySnowIn(loc.hourly, m).map((v) => (v === null ? null : v * factor))])));
 
   // perSpotModel[spotIndex][model][window] = inches
   const perSpotModel = snowIn.map((bySpot) => {
