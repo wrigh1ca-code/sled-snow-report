@@ -8,7 +8,7 @@
       { "name": "South Plateau", "lat": 44.56, "lon": -111.08, "elevFt": 7900 } ],
       "trailheads": [
         {"name": "West Yellowstone", "lat": 44.6621, "lon": -111.1041, "elevFt": 6670, "note": "Trails leave from town"} ],
-      "webcams": [{"label": "Rendezvous trailhead", "url": "https://destinationyellowstone.com/play/activities/skiing/ski-trail-cam/"}, {"label": "Area cams", "url": "https://opensnow.com/location/west-yellowstone-mt-us/cams"}],
+      "webcams": [{"label": "Two Top Snowmobile", "url": "https://www.yellowstonevacations.com/discover/maps-directions/weather-conditions/"}, {"label": "Area cams", "url": "https://opensnow.com/location/west-yellowstone-mt-us/cams"}],
       "grooming": {"label": "Grooming report", "url": "https://destinationyellowstone.com/play/trail-reports"} },
     { "id": "cooke-city", "name": "Cooke City", "state": "MT", "snowFactor": 0.78, "snotel": "Fisher Creek", "spots": [
       { "name": "Daisy Pass", "lat": 45.05, "lon": -109.95, "elevFt": 9700 },
@@ -17,6 +17,7 @@
       { "name": "Round Lake", "lat": 45.035, "lon": -109.965, "elevFt": 8800 } ],
       "trailheads": [
         {"name": "Cooke City", "lat": 45.0195, "lon": -109.9345, "elevFt": 7600, "note": "Park in town; trails leave from town"} ],
+      "webcams": [{"label": "Cooke City live cam", "url": "https://www.youtube.com/@cookecitysinclair4110/live"}],
       "grooming": {"label": "Trail info", "url": "https://visitmt.com/listing/daisy-passlulu-pass-snowmobile-trail-14092"} },
     { "id": "seeley-lake", "name": "Seeley Lake", "state": "MT", "snowFactor": 0.86, "snotel": "", "spots": [
       { "name": "Morrell Mtn", "lat": 47.235, "lon": -113.395, "elevFt": 7200 },
@@ -32,7 +33,7 @@
       { "name": "Copper Creek", "lat": 47.08, "lon": -112.62, "elevFt": 6600 } ],
       "trailheads": [
         {"name": "Copper Creek", "lat": 47.01427, "lon": -112.54901, "note": "MT-200 east 6 mi, then FR 330 north 2 mi"} ],
-      "webcams": [{"label": "Flesher Pass", "url": "https://app.mdt.mt.gov/atms/public/rwis/301013"}],
+      "webcams": [{"label": "Flesher Pass", "url": "https://app.mdt.mt.gov/atms/public/rwis/301013"}, {"label": "Rogers Pass", "url": "https://app.mdt.mt.gov/atms/public/rwis/301007"}],
       "grooming": {"label": "Trail info", "url": "https://visitmt.com/listing/copper-creek-snowmobile-trail-5989"} },
     { "id": "lolo-pass", "name": "Lolo Pass", "state": "MT", "snowFactor": 0.77, "snotel": "Lolo Pass", "spots": [
       { "name": "Elk Meadows", "lat": 46.7, "lon": -114.65, "elevFt": 6000 },
@@ -82,6 +83,7 @@
       { "name": "Sheridan Pass", "lat": 43.59, "lon": -109.95, "elevFt": 9300 },
       { "name": "Fish Lake Mtn", "lat": 43.42, "lon": -109.78, "elevFt": 9600 } ],
       "trailheads": [],
+      "webcams": [{"label": "Brooks Lake Lodge", "url": "https://www.brookslake.com/gallery-webcam/"}],
       "grooming": {"label": "Trail maps", "url": "https://wyoparks.wyo.gov/index.php/snowmobile/snowmobile-maps-trails"} },
     { "id": "island-park", "name": "Island Park", "state": "ID", "snowFactor": 0.79, "snotel": "White Elephant", "spots": [
       { "name": "Two Top", "lat": 44.6, "lon": -111.27, "elevFt": 8500 },
@@ -90,6 +92,7 @@
       { "name": "Mesa Falls", "lat": 44.19, "lon": -111.33, "elevFt": 6300 } ],
       "trailheads": [
         {"name": "Big Springs", "lat": 44.485, "lon": -111.29972, "elevFt": 6300, "note": "Mack's Inn, then 2 mi east on Big Springs Loop Rd"} ],
+      "webcams": [{"label": "Island Park cam", "url": "https://opensnow.com/location/island-park-id-us/cams"}],
       "grooming": {"label": "Grooming report", "url": "https://destinationyellowstone.com/play/trail-reports"} },
     { "id": "mccall", "name": "McCall", "state": "ID", "snowFactor": 0.71, "snotel": "Brundage Reservoir", "spots": [
       { "name": "Granite Mtn", "lat": 45.1, "lon": -116.11, "elevFt": 7800 },
@@ -105,7 +108,7 @@
       { "name": "Galena Summit", "lat": 43.87, "lon": -114.71, "elevFt": 8600 } ],
       "trailheads": [
         {"name": "Banner Summit", "lat": 44.30629, "lon": -115.23177, "elevFt": 7034, "note": "ID-21"} ],
-      "webcams": [{"label": "Cams & stations", "url": "https://www.sawtoothavalanche.com/weather-station-map/#/"}, {"label": "Stanley cams", "url": "https://opensnow.com/location/stanley-id-us/cams"}],
+      "webcams": [{"label": "Stanley cams", "url": "https://opensnow.com/location/stanley-id-us/cams"}],
       "grooming": {"label": "Grooming report", "url": "https://idaho.evtrails.com"} },
     { "id": "silver-valley", "name": "Silver Valley", "state": "ID", "snowFactor": 0.66, "snotel": "Lookout", "spots": [
       { "name": "Lookout Pass", "lat": 47.46, "lon": -115.7, "elevFt": 5500 },
@@ -138,7 +141,7 @@
       { "name": "Ant Flat", "lat": 41.44, "lon": -111.6, "elevFt": 7800 } ],
       "trailheads": [
         {"name": "Monte Cristo", "lat": 41.46368, "lon": -111.49748, "elevFt": 9000, "note": "UT-39 summit; parking pass required"} ],
-      "webcams": [{"label": "Mountain cams", "url": "https://utahavalanchecenter.org/mountain-weather/ogden"}],
+      "webcams": [{"label": "Monte Cristo road cams", "url": "https://udottraffic.utah.gov/cctv?search=Monte%20Cristo"}],
       "grooming": {"label": "Trail map", "url": "https://utahdnr.maps.arcgis.com/apps/instant/basic/index.html?appid=0c803e9f99154123a654d427ddacbb5b"} },
     { "id": "mirror-lake", "name": "Mirror Lake / Uintas", "state": "UT", "snowFactor": 0.93, "snotel": "Trial Lake", "spots": [
       { "name": "Bald Mtn Pass", "lat": 40.69, "lon": -110.89, "elevFt": 10500 },
@@ -148,7 +151,7 @@
       { "name": "Mill Hollow", "lat": 40.49, "lon": -111.1, "elevFt": 8900 } ],
       "trailheads": [
         {"name": "Soapstone winter trailhead", "lat": 40.58131, "lon": -111.04833, "note": "SR-150, MP 14.5"} ],
-      "webcams": [{"label": "Mountain cams", "url": "https://utahavalanchecenter.org/mountain-weather/uintas"}],
+      "webcams": [{"label": "Bald Mtn Pass snow stake", "url": "https://udottraffic.utah.gov/cctv?search=Bald%20Mountain"}],
       "grooming": {"label": "Trail map", "url": "https://utahdnr.maps.arcgis.com/apps/instant/basic/index.html?appid=0c803e9f99154123a654d427ddacbb5b"} },
     { "id": "strawberry", "name": "Strawberry", "state": "UT", "snowFactor": 0.80, "snotel": "Strawberry Divide", "spots": [
       { "name": "Daniels Summit", "lat": 40.3, "lon": -111.25, "elevFt": 8300 },
@@ -157,7 +160,7 @@
       { "name": "Currant Creek", "lat": 40.33, "lon": -111.07, "elevFt": 8500 } ],
       "trailheads": [
         {"name": "Daniels Summit", "lat": 40.29722, "lon": -111.25222, "elevFt": 8020, "note": "US-40"} ],
-      "webcams": [{"label": "Mountain cams", "url": "https://utahavalanchecenter.org/mountain-weather/uintas"}],
+      "webcams": [{"label": "Daniels Summit", "url": "https://udottraffic.utah.gov/cctv?search=Daniels"}, {"label": "Strawberry Reservoir", "url": "https://udottraffic.utah.gov/cctv?search=Strawberry"}],
       "grooming": {"label": "Trail map", "url": "https://utahdnr.maps.arcgis.com/apps/instant/basic/index.html?appid=0c803e9f99154123a654d427ddacbb5b"} },
     { "id": "skyline", "name": "Skyline / Fairview", "state": "UT", "snowFactor": 0.81, "snotel": "", "spots": [
       { "name": "Fairview Canyon top", "lat": 39.62, "lon": -111.3, "elevFt": 9700 },
@@ -174,7 +177,7 @@
       "trailheads": [
         {"name": "Rabbit Ears Pass Trailhead", "lat": 40.40134, "lon": -106.61834, "note": "US-40, near Dumont Lake"},
         {"name": "Dry Lake (Buffalo Pass)", "lat": 40.53457, "lon": -106.78465} ],
-      "webcams": [{"label": "Rabbit Ears Pass", "url": "https://co-steamboatsprings.civicplus.com/1138/Cameras"}],
+      "webcams": [{"label": "Steamboat cams", "url": "https://opensnow.com/location/steamboat-springs-co-us/cams"}],
       "grooming": {"label": "Grooming updates", "url": "https://www.snowmobilecolo.com"} },
     { "id": "grand-lake", "name": "Grand Lake", "state": "CO", "snowFactor": 0.80, "snotel": "", "spots": [
       { "name": "Stillwater Pass", "lat": 40.2, "lon": -105.99, "elevFt": 10200 },
@@ -182,6 +185,7 @@
       { "name": "Supply Basin", "lat": 40.19, "lon": -105.94, "elevFt": 9400 } ],
       "trailheads": [
         {"name": "Grand Lake", "lat": 40.2522, "lon": -105.823, "elevFt": 8370, "note": "Trails leave from town"} ],
+      "webcams": [{"label": "Grand Lake (US-34)", "url": "https://www.cotrip.org/camera-modal/9316"}],
       "grooming": {"label": "Grooming updates", "url": "https://www.snowmobilecolo.com"} },
     { "id": "vail-pass", "name": "Vail Pass", "state": "CO", "snowFactor": 0.80, "snotel": "Vail Mountain", "spots": [
       { "name": "Vail Pass summit", "lat": 39.53, "lon": -106.22, "elevFt": 10700 },
@@ -198,7 +202,7 @@
       { "name": "County Line", "lat": 39.03, "lon": -107.99, "elevFt": 10500 } ],
       "trailheads": [
         {"name": "Surface Creek Winter Trailhead", "q": "Surface Creek Winter Trailhead, Cedaredge, CO", "note": "CO-65 north of Cedaredge, then CR U50/25 about 6 mi"} ],
-      "webcams": [{"label": "Grand Mesa cams", "url": "https://gmnc.org/trails-3/weather-road-conditions/"}],
+      "webcams": [{"label": "Powderhorn cams", "url": "https://opensnow.com/location/powderhorn/cams"}],
       "grooming": {"label": "Grooming updates", "url": "https://www.snowmobilecolo.com"} },
     { "id": "wolf-creek", "name": "Wolf Creek Pass", "state": "CO", "snowFactor": 1.14, "snotel": "Wolf Creek Summit", "spots": [
       { "name": "Big Meadows", "lat": 37.53, "lon": -106.8, "elevFt": 10000 },
