@@ -147,12 +147,19 @@
       { "name": "Bald Mtn Pass", "lat": 40.69, "lon": -110.89, "elevFt": 10500 },
       { "name": "Trial Lake", "lat": 40.68, "lon": -110.95, "elevFt": 9900 },
       { "name": "Soapstone", "lat": 40.58, "lon": -111.04, "elevFt": 8800 },
-      { "name": "Bear River", "lat": 40.85, "lon": -110.86, "elevFt": 8800 },
-      { "name": "Mill Hollow", "lat": 40.49, "lon": -111.1, "elevFt": 8900 } ],
+      { "name": "Bear River", "lat": 40.85, "lon": -110.86, "elevFt": 8800 } ],
       "trailheads": [
         {"name": "Soapstone winter trailhead", "lat": 40.58131, "lon": -111.04833, "note": "SR-150, MP 14.5"} ],
       "webcams": [{"label": "Bald Mtn Pass snow stake", "url": "https://udottraffic.utah.gov/cctv?search=Bald%20Mountain"}],
       "grooming": {"label": "Trail map", "url": "https://utahdnr.maps.arcgis.com/apps/instant/basic/index.html?appid=0c803e9f99154123a654d427ddacbb5b"} },
+    { "id": "wolf-creek-ut", "name": "Wolf Creek Pass / Mill Hollow", "state": "UT", "snowFactor": 0.87, "snotel": "Wolf Creek Peak", "spots": [
+      { "name": "Wolf Creek Pass", "lat": 40.4813, "lon": -111.0327, "elevFt": 9500 },
+      { "name": "Mill Hollow", "lat": 40.49, "lon": -111.1, "elevFt": 8900 } ],
+      "trailheads": [
+        {"name": "Nobletts Trailhead", "lat": 40.54375, "lon": -111.09481, "elevFt": 7500, "note": "SR-35, about 12 mi east of Francis; large lot"},
+        {"name": "Soapstone winter trailhead", "lat": 40.58131, "lon": -111.04833, "note": "SR-150, MP 14.5; groomed to the pass via Cold Springs"} ],
+      "webcams": [{"label": "Wolf Creek Pass road cams", "url": "https://udottraffic.utah.gov/cctv?search=Wolf%20Creek"}],
+      "grooming": {"label": "Grooming report", "url": "https://grooming.snowut.com/soapstone"} },
     { "id": "strawberry", "name": "Strawberry", "state": "UT", "snowFactor": 0.80, "snotel": "Strawberry Divide", "spots": [
       { "name": "Daniels Summit", "lat": 40.3, "lon": -111.25, "elevFt": 8300 },
       { "name": "Strawberry Peak", "lat": 40.06, "lon": -111.12, "elevFt": 9300 },
