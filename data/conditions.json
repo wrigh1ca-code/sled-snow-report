@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T22:00:37.511Z",
+ "updatedAt": "2026-12-23T22:42:52.559Z",
  "sample": false,
  "snotelDown": false,
  "models": [
@@ -80,30 +80,30 @@
    "snow": {
     "depthIn": 24,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 2,
     "new48hIn": 0,
     "sweIn": 5.4,
-    "fetchedAt": "2026-12-23T22:00:36.476Z"
+    "fetchedAt": "2026-12-23T22:42:51.217Z"
    },
    "forecast": {
     "d1": {
      "in": 0,
      "low": 0,
-     "high": 0.1,
+     "high": 0,
      "models": 4
     },
     "d7": {
-     "in": 5.1,
+     "in": 5,
      "low": 3.8,
      "high": 6.3,
      "models": 4
     },
     "d10": {
-     "in": 16.3,
-     "low": 11.5,
+     "in": 16.2,
+     "low": 11.2,
      "high": 19.3,
      "models": 4
     },
@@ -128,25 +128,25 @@
      },
      {
       "model": "Canada",
-      "d1": 0.1,
-      "d7": 5.1,
-      "d10": 11.5
+      "d1": 0,
+      "d7": 4.8,
+      "d10": 11.2
      }
     ],
     "spots": [
      {
       "name": "Two Top",
       "elevFt": 8500,
-      "d1": 0.1,
-      "d7": 6.3,
-      "d10": 19.2
+      "d1": 0,
+      "d7": 6.2,
+      "d10": 19.1
      },
      {
       "name": "Lionhead",
       "elevFt": 9000,
       "d1": 0,
       "d7": 4.5,
-      "d10": 15.8
+      "d10": 15.7
      },
      {
       "name": "Tepee Basin",
@@ -159,13 +159,13 @@
       "name": "South Plateau",
       "elevFt": 7900,
       "d1": 0,
-      "d7": 5.8,
-      "d10": 15
+      "d7": 5.7,
+      "d10": 14.9
      }
     ],
     "daily": [
      0,
-     1.6,
+     1.5,
      0.6,
      2.3,
      0.2,
@@ -176,7 +176,7 @@
      3.3
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.475Z"
+    "fetchedAt": "2026-12-23T22:42:51.217Z"
    }
   },
   {
@@ -241,13 +241,13 @@
    "snow": {
     "depthIn": 39,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 10,
     "new48hIn": 0,
     "sweIn": 9.1,
-    "fetchedAt": "2026-12-23T22:00:36.519Z"
+    "fetchedAt": "2026-12-23T22:42:51.372Z"
    },
    "forecast": {
     "d1": {
@@ -257,13 +257,13 @@
      "models": 4
     },
     "d7": {
-     "in": 6.7,
+     "in": 6.3,
      "low": 4.3,
      "high": 7.8,
      "models": 4
     },
     "d10": {
-     "in": 12,
+     "in": 11.6,
      "low": 7.1,
      "high": 14.4,
      "models": 4
@@ -290,43 +290,43 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 7.8,
-      "d10": 12.4
+      "d7": 6.5,
+      "d10": 11.1
      }
     ],
     "spots": [
      {
       "name": "Daisy Pass",
       "elevFt": 9700,
-      "d1": 0.3,
-      "d7": 6.9,
-      "d10": 12.1
+      "d1": 0.2,
+      "d7": 6.5,
+      "d10": 11.7
      },
      {
       "name": "Lulu Pass",
       "elevFt": 9600,
       "d1": 0.2,
-      "d7": 6.9,
-      "d10": 12.1
+      "d7": 6.5,
+      "d10": 11.7
      },
      {
       "name": "Henderson Mtn",
       "elevFt": 9900,
-      "d1": 0.3,
-      "d7": 6.9,
-      "d10": 12.2
+      "d1": 0.2,
+      "d7": 6.5,
+      "d10": 11.8
      },
      {
       "name": "Round Lake",
       "elevFt": 8800,
       "d1": 0.2,
-      "d7": 6.2,
-      "d10": 11.1
+      "d7": 6,
+      "d10": 10.9
      }
     ],
     "daily": [
      0.2,
-     2.1,
+     1.7,
      1.1,
      2.6,
      0.5,
@@ -337,7 +337,7 @@
      2
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.519Z"
+    "fetchedAt": "2026-12-23T22:42:51.371Z"
    }
   },
   {
@@ -395,13 +395,13 @@
    "snow": {
     "depthIn": 60,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 14,
     "new48hIn": 0,
     "sweIn": 13.9,
-    "fetchedAt": "2026-12-23T22:00:36.567Z"
+    "fetchedAt": "2026-12-23T22:42:51.422Z"
    },
    "forecast": {
     "d1": {
@@ -411,13 +411,13 @@
      "models": 4
     },
     "d7": {
-     "in": 5.3,
+     "in": 5.6,
      "low": 1.8,
      "high": 9.2,
      "models": 4
     },
     "d10": {
-     "in": 7.1,
+     "in": 7.4,
      "low": 2.8,
      "high": 11.4,
      "models": 4
@@ -444,8 +444,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 4,
-      "d10": 7.7
+      "d7": 5.1,
+      "d10": 8.8
      }
     ],
     "spots": [
@@ -453,22 +453,22 @@
       "name": "Morrell Mtn",
       "elevFt": 7200,
       "d1": 0.3,
-      "d7": 5.7,
-      "d10": 8
+      "d7": 5.9,
+      "d10": 8.1
      },
      {
       "name": "Rice Ridge",
       "elevFt": 6800,
       "d1": 0.3,
-      "d7": 7,
-      "d10": 9.2
+      "d7": 7.5,
+      "d10": 9.7
      },
      {
       "name": "Lake Elsina",
       "elevFt": 6500,
       "d1": 0.3,
-      "d7": 6.2,
-      "d10": 8.6
+      "d7": 6.7,
+      "d10": 9.1
      },
      {
       "name": "Double Arrow Lookout",
@@ -480,7 +480,7 @@
     ],
     "daily": [
      0.2,
-     3.5,
+     3.8,
      0.5,
      1.1,
      0,
@@ -491,7 +491,7 @@
      0.6
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.567Z"
+    "fetchedAt": "2026-12-23T22:42:51.422Z"
    }
   },
   {
@@ -553,13 +553,13 @@
    "snow": {
     "depthIn": 40,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -2,
     "change7dIn": 20,
     "new48hIn": 0,
     "sweIn": 8.6,
-    "fetchedAt": "2026-12-23T22:00:36.608Z"
+    "fetchedAt": "2026-12-23T22:42:51.472Z"
    },
    "forecast": {
     "d1": {
@@ -569,14 +569,14 @@
      "models": 4
     },
     "d7": {
-     "in": 2.1,
-     "low": 0.2,
+     "in": 2.3,
+     "low": 1,
      "high": 4.8,
      "models": 4
     },
     "d10": {
-     "in": 4.1,
-     "low": 1.9,
+     "in": 4.3,
+     "low": 2.7,
      "high": 6.5,
      "models": 4
     },
@@ -602,8 +602,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 0.2,
-      "d10": 1.9
+      "d7": 1,
+      "d10": 2.7
      }
     ],
     "spots": [
@@ -611,27 +611,27 @@
       "name": "Stemple Pass",
       "elevFt": 6800,
       "d1": 0.1,
-      "d7": 1.9,
-      "d10": 3.8
+      "d7": 2,
+      "d10": 3.9
      },
      {
       "name": "Flesher Pass",
       "elevFt": 6500,
       "d1": 0.1,
-      "d7": 1.4,
-      "d10": 3.4
+      "d7": 1.5,
+      "d10": 3.5
      },
      {
       "name": "Copper Creek",
       "elevFt": 6600,
       "d1": 0.1,
-      "d7": 3.3,
-      "d10": 5.4
+      "d7": 3.7,
+      "d10": 5.8
      }
     ],
     "daily": [
      0.1,
-     1.4,
+     1.6,
      0.1,
      0.5,
      0,
@@ -642,7 +642,7 @@
      0.9
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.608Z"
+    "fetchedAt": "2026-12-23T22:42:51.472Z"
    }
   },
   {
@@ -706,13 +706,13 @@
    "snow": {
     "depthIn": 48,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
-    "change24hIn": -3,
+    "change24hIn": -2,
     "change7dIn": 20,
     "new48hIn": 0,
     "sweIn": 8.7,
-    "fetchedAt": "2026-12-23T22:00:36.653Z"
+    "fetchedAt": "2026-12-23T22:42:51.522Z"
    },
    "forecast": {
     "d1": {
@@ -722,13 +722,13 @@
      "models": 4
     },
     "d7": {
-     "in": 7.5,
+     "in": 7.8,
      "low": 4.7,
      "high": 11.8,
      "models": 4
     },
     "d10": {
-     "in": 10.8,
+     "in": 11.1,
      "low": 6.3,
      "high": 17.4,
      "models": 4
@@ -754,9 +754,9 @@
      },
      {
       "model": "Canada",
-      "d1": 0.3,
-      "d7": 6.2,
-      "d10": 11.1
+      "d1": 0.4,
+      "d7": 7.2,
+      "d10": 12.1
      }
     ],
     "spots": [
@@ -764,27 +764,27 @@
       "name": "Elk Meadows",
       "elevFt": 6000,
       "d1": 0.5,
-      "d7": 8,
-      "d10": 11.5
+      "d7": 8.2,
+      "d10": 11.7
      },
      {
       "name": "Moose Ridge",
       "elevFt": 6200,
       "d1": 0.3,
-      "d7": 7,
-      "d10": 10.1
+      "d7": 7.2,
+      "d10": 10.3
      },
      {
       "name": "Lost Park",
       "elevFt": 6000,
       "d1": 0.3,
-      "d7": 7.6,
-      "d10": 11.4
+      "d7": 8,
+      "d10": 11.8
      }
     ],
     "daily": [
      0.4,
-     4.3,
+     4.6,
      0.6,
      2.2,
      0,
@@ -795,7 +795,7 @@
      0.4
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.652Z"
+    "fetchedAt": "2026-12-23T22:42:51.522Z"
    }
   },
   {
@@ -864,13 +864,13 @@
    "snow": {
     "depthIn": 34,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 3,
     "new48hIn": 1,
     "sweIn": 7.8,
-    "fetchedAt": "2026-12-23T22:00:36.698Z"
+    "fetchedAt": "2026-12-23T22:42:51.574Z"
    },
    "forecast": {
     "d1": {
@@ -887,7 +887,7 @@
     },
     "d10": {
      "in": 11.8,
-     "low": 8.7,
+     "low": 8.5,
      "high": 16.4,
      "models": 4
     },
@@ -913,8 +913,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 5.4,
-      "d10": 8.7
+      "d7": 5.1,
+      "d10": 8.5
      }
     ],
     "spots": [
@@ -930,14 +930,14 @@
       "elevFt": 9300,
       "d1": 0,
       "d7": 5.4,
-      "d10": 11.2
+      "d10": 11.1
      },
      {
       "name": "Squaw Basin",
       "elevFt": 9000,
       "d1": 0,
-      "d7": 5.9,
-      "d10": 12.6
+      "d7": 5.8,
+      "d10": 12.4
      },
      {
       "name": "Fourmile Meadows",
@@ -960,7 +960,7 @@
      2.1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.698Z"
+    "fetchedAt": "2026-12-23T22:42:51.573Z"
    }
   },
   {
@@ -1029,13 +1029,13 @@
    "snow": {
     "depthIn": 32,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 2,
     "new48hIn": 1,
     "sweIn": 6.9,
-    "fetchedAt": "2026-12-23T22:00:36.746Z"
+    "fetchedAt": "2026-12-23T22:42:51.625Z"
    },
    "forecast": {
     "d1": {
@@ -1045,15 +1045,15 @@
      "models": 4
     },
     "d7": {
-     "in": 6.3,
+     "in": 6.1,
      "low": 4.5,
      "high": 8.6,
      "models": 4
     },
     "d10": {
-     "in": 18,
+     "in": 17.8,
      "low": 10.1,
-     "high": 24.3,
+     "high": 23.6,
      "models": 4
     },
     "byModel": [
@@ -1078,8 +1078,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 7.7,
-      "d10": 24.3
+      "d7": 6.9,
+      "d10": 23.6
      }
     ],
     "spots": [
@@ -1087,8 +1087,8 @@
       "name": "Blind Bull Summit",
       "elevFt": 8700,
       "d1": 0,
-      "d7": 6.5,
-      "d10": 18.1
+      "d7": 6.3,
+      "d10": 17.9
      },
      {
       "name": "McDougal Gap",
@@ -1101,20 +1101,20 @@
       "name": "Box Y / Greys River",
       "elevFt": 7500,
       "d1": 0,
-      "d7": 7.7,
-      "d10": 19.7
+      "d7": 7.5,
+      "d10": 19.5
      },
      {
       "name": "Salt River Pass",
       "elevFt": 7900,
       "d1": 0,
-      "d7": 6.9,
-      "d10": 17.1
+      "d7": 6.5,
+      "d10": 16.7
      }
     ],
     "daily": [
      0,
-     0.9,
+     0.7,
      1.3,
      3.4,
      0.1,
@@ -1125,7 +1125,7 @@
      2.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.745Z"
+    "fetchedAt": "2026-12-23T22:42:51.625Z"
    }
   },
   {
@@ -1176,31 +1176,31 @@
    "snow": {
     "depthIn": 26,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
-    "change24hIn": 1,
+    "change24hIn": 0,
     "change7dIn": -2,
     "new48hIn": 2,
     "sweIn": 6,
-    "fetchedAt": "2026-12-23T22:00:36.789Z"
+    "fetchedAt": "2026-12-23T22:42:51.674Z"
    },
    "forecast": {
     "d1": {
-     "in": 0.3,
+     "in": 0.4,
      "low": 0.2,
-     "high": 0.4,
+     "high": 0.5,
      "models": 4
     },
     "d7": {
-     "in": 4.4,
+     "in": 4.5,
      "low": 1.9,
-     "high": 9.8,
+     "high": 9.9,
      "models": 4
     },
     "d10": {
-     "in": 9,
+     "in": 9.1,
      "low": 3.2,
-     "high": 22.8,
+     "high": 22.9,
      "models": 4
     },
     "byModel": [
@@ -1218,14 +1218,14 @@
      },
      {
       "model": "GFS",
-      "d1": 0.4,
-      "d7": 9.8,
-      "d10": 22.8
+      "d1": 0.5,
+      "d7": 9.9,
+      "d10": 22.9
      },
      {
       "model": "Canada",
-      "d1": 0.3,
-      "d7": 3.6,
+      "d1": 0.4,
+      "d7": 3.7,
       "d10": 5.8
      }
     ],
@@ -1234,15 +1234,15 @@
       "name": "Libby Flats",
       "elevFt": 10600,
       "d1": 0.4,
-      "d7": 6,
+      "d7": 6.1,
       "d10": 12.1
      },
      {
       "name": "Brooklyn Lake",
       "elevFt": 10200,
-      "d1": 0.3,
-      "d7": 4.6,
-      "d10": 9.5
+      "d1": 0.4,
+      "d7": 4.7,
+      "d10": 9.6
      },
      {
       "name": "Rob Roy",
@@ -1253,7 +1253,7 @@
      }
     ],
     "daily": [
-     0.3,
+     0.4,
      0,
      1.8,
      0.8,
@@ -1265,7 +1265,7 @@
      1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.788Z"
+    "fetchedAt": "2026-12-23T22:42:51.674Z"
    }
   },
   {
@@ -1322,15 +1322,15 @@
     "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=377"
    },
    "snow": {
-    "depthIn": 14,
+    "depthIn": 13,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
-    "change24hIn": 0,
-    "change7dIn": 2,
-    "new48hIn": 1,
+    "change24hIn": -1,
+    "change7dIn": 1,
+    "new48hIn": 0,
     "sweIn": 2.6,
-    "fetchedAt": "2026-12-23T22:00:36.832Z"
+    "fetchedAt": "2026-12-23T22:42:51.724Z"
    },
    "forecast": {
     "d1": {
@@ -1413,7 +1413,7 @@
      1.1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.832Z"
+    "fetchedAt": "2026-12-23T22:42:51.723Z"
    }
   },
   {
@@ -1464,13 +1464,13 @@
    "snow": {
     "depthIn": 20,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 3,
     "new48hIn": 0,
     "sweIn": 3.9,
-    "fetchedAt": "2026-12-23T22:00:36.875Z"
+    "fetchedAt": "2026-12-23T22:42:51.776Z"
    },
    "forecast": {
     "d1": {
@@ -1480,13 +1480,13 @@
      "models": 4
     },
     "d7": {
-     "in": 3.2,
+     "in": 3.1,
      "low": 2.4,
      "high": 3.9,
      "models": 4
     },
     "d10": {
-     "in": 8.2,
+     "in": 8.1,
      "low": 6.4,
      "high": 9.8,
      "models": 4
@@ -1513,8 +1513,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 3.5,
-      "d10": 6.8
+      "d7": 3.1,
+      "d10": 6.4
      }
     ],
     "spots": [
@@ -1522,8 +1522,8 @@
       "name": "Union Pass",
       "elevFt": 9200,
       "d1": 0,
-      "d7": 2.6,
-      "d10": 6.1
+      "d7": 2.4,
+      "d10": 5.9
      },
      {
       "name": "Sheridan Pass",
@@ -1536,13 +1536,13 @@
       "name": "Fish Lake Mtn",
       "elevFt": 9600,
       "d1": 0,
-      "d7": 3.7,
-      "d10": 9.7
+      "d7": 3.6,
+      "d10": 9.6
      }
     ],
     "daily": [
      0,
-     0.7,
+     0.6,
      0.7,
      1.5,
      0.1,
@@ -1553,7 +1553,7 @@
      1.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.875Z"
+    "fetchedAt": "2026-12-23T22:42:51.776Z"
    }
   },
   {
@@ -1618,30 +1618,30 @@
    "snow": {
     "depthIn": 24,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 0,
     "new48hIn": 0,
     "sweIn": 5.6,
-    "fetchedAt": "2026-12-23T22:00:36.922Z"
+    "fetchedAt": "2026-12-23T22:42:51.828Z"
    },
    "forecast": {
     "d1": {
-     "in": 0.1,
+     "in": 0,
      "low": 0,
      "high": 0.1,
      "models": 4
     },
     "d7": {
-     "in": 6,
+     "in": 5.9,
      "low": 3.8,
      "high": 7.9,
      "models": 4
     },
     "d10": {
-     "in": 19.5,
-     "low": 16.8,
+     "in": 19.4,
+     "low": 16.5,
      "high": 22.8,
      "models": 4
     },
@@ -1667,30 +1667,30 @@
      {
       "model": "Canada",
       "d1": 0.1,
-      "d7": 6.7,
-      "d10": 16.8
+      "d7": 6.5,
+      "d10": 16.5
      }
     ],
     "spots": [
      {
       "name": "Two Top",
       "elevFt": 8500,
-      "d1": 0.1,
-      "d7": 6.3,
-      "d10": 19.5
+      "d1": 0,
+      "d7": 6.2,
+      "d10": 19.4
      },
      {
       "name": "Mt Jefferson",
       "elevFt": 8800,
       "d1": 0,
-      "d7": 5.6,
-      "d10": 19.4
+      "d7": 5.5,
+      "d10": 19.3
      },
      {
       "name": "Sawtell Peak",
       "elevFt": 8600,
       "d1": 0,
-      "d7": 5.7,
+      "d7": 5.6,
       "d10": 19.7
      },
      {
@@ -1698,11 +1698,11 @@
       "elevFt": 6300,
       "d1": 0.1,
       "d7": 6.4,
-      "d10": 16.7
+      "d10": 16.6
      }
     ],
     "daily": [
-     0.1,
+     0,
      1.7,
      0.9,
      2.5,
@@ -1714,7 +1714,7 @@
      3.6
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.922Z"
+    "fetchedAt": "2026-12-23T22:42:51.828Z"
    }
   },
   {
@@ -1771,13 +1771,13 @@
    "snow": {
     "depthIn": 40,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 5,
     "new48hIn": 0,
     "sweIn": 10.3,
-    "fetchedAt": "2026-12-23T22:00:36.965Z"
+    "fetchedAt": "2026-12-23T22:42:51.878Z"
    },
    "forecast": {
     "d1": {
@@ -1787,13 +1787,13 @@
      "models": 4
     },
     "d7": {
-     "in": 10.7,
+     "in": 10.6,
      "low": 8,
      "high": 15.1,
      "models": 4
     },
     "d10": {
-     "in": 19.7,
+     "in": 19.6,
      "low": 14.9,
      "high": 27.1,
      "models": 4
@@ -1819,37 +1819,37 @@
      },
      {
       "model": "Canada",
-      "d1": 0.4,
-      "d7": 12.1,
-      "d10": 17.5
+      "d1": 0.2,
+      "d7": 11.3,
+      "d10": 16.8
      }
     ],
     "spots": [
      {
       "name": "Granite Mtn",
       "elevFt": 7800,
-      "d1": 0.6,
-      "d7": 14,
-      "d10": 23.5
+      "d1": 0.5,
+      "d7": 13.6,
+      "d10": 23.1
      },
      {
       "name": "Burgdorf / Secesh",
       "elevFt": 6800,
       "d1": 0.3,
-      "d7": 6.3,
-      "d10": 13.5
+      "d7": 6.2,
+      "d10": 13.4
      },
      {
       "name": "Lick Creek Summit",
       "elevFt": 6900,
-      "d1": 0.7,
+      "d1": 0.6,
       "d7": 12.3,
       "d10": 21.9
      }
     ],
     "daily": [
      0.5,
-     5.1,
+     5,
      0.4,
      3.1,
      0,
@@ -1860,7 +1860,7 @@
      1.3
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:36.965Z"
+    "fetchedAt": "2026-12-23T22:42:51.878Z"
    }
   },
   {
@@ -1919,24 +1919,24 @@
    "snow": {
     "depthIn": 31,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -2,
     "change7dIn": 7,
     "new48hIn": 1,
     "sweIn": 7.5,
-    "fetchedAt": "2026-12-23T22:00:37.009Z"
+    "fetchedAt": "2026-12-23T22:42:51.927Z"
    },
    "forecast": {
     "d1": {
-     "in": 0.2,
+     "in": 0.1,
      "low": 0.1,
-     "high": 0.4,
+     "high": 0.2,
      "models": 4
     },
     "d7": {
      "in": 11.5,
-     "low": 9,
+     "low": 9.1,
      "high": 14.2,
      "models": 4
     },
@@ -1967,8 +1967,8 @@
      },
      {
       "model": "Canada",
-      "d1": 0.4,
-      "d7": 9,
+      "d1": 0.2,
+      "d7": 9.1,
       "d10": 19.7
      }
     ],
@@ -1976,28 +1976,28 @@
      {
       "name": "Banner Summit",
       "elevFt": 7200,
-      "d1": 0.3,
-      "d7": 11.3,
-      "d10": 21.9
+      "d1": 0.2,
+      "d7": 11.4,
+      "d10": 22
      },
      {
       "name": "Cape Horn",
       "elevFt": 7400,
       "d1": 0.2,
-      "d7": 10.2,
-      "d10": 21
+      "d7": 10.3,
+      "d10": 21.1
      },
      {
       "name": "Galena Summit",
       "elevFt": 8600,
       "d1": 0.1,
-      "d7": 13,
-      "d10": 29.9
+      "d7": 12.8,
+      "d10": 29.8
      }
     ],
     "daily": [
-     0.2,
-     3.8,
+     0.1,
+     3.9,
      0.6,
      4,
      0,
@@ -2008,7 +2008,7 @@
      1.2
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.008Z"
+    "fetchedAt": "2026-12-23T22:42:51.926Z"
    }
   },
   {
@@ -2065,33 +2065,33 @@
     "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=594"
    },
    "snow": {
-    "depthIn": 38,
+    "depthIn": 37,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
-    "change24hIn": -2,
-    "change7dIn": 18,
-    "new48hIn": 1,
+    "change24hIn": -3,
+    "change7dIn": 17,
+    "new48hIn": 0,
     "sweIn": 7.8,
-    "fetchedAt": "2026-12-23T22:00:37.053Z"
+    "fetchedAt": "2026-12-23T22:42:51.975Z"
    },
    "forecast": {
     "d1": {
-     "in": 2.5,
+     "in": 2.6,
      "low": 1.3,
-     "high": 4.1,
+     "high": 4,
      "models": 4
     },
     "d7": {
      "in": 14.5,
      "low": 8.8,
-     "high": 22.3,
+     "high": 22.2,
      "models": 4
     },
     "d10": {
      "in": 18.9,
      "low": 11.7,
-     "high": 29.1,
+     "high": 29,
      "models": 4
     },
     "byModel": [
@@ -2109,31 +2109,31 @@
      },
      {
       "model": "GFS",
-      "d1": 4.1,
-      "d7": 22.3,
-      "d10": 29.1
+      "d1": 4,
+      "d7": 22.2,
+      "d10": 29
      },
      {
       "model": "Canada",
-      "d1": 2.7,
-      "d7": 16.8,
-      "d10": 20.5
+      "d1": 2.9,
+      "d7": 16.7,
+      "d10": 20.4
      }
     ],
     "spots": [
      {
       "name": "Lookout Pass",
       "elevFt": 5500,
-      "d1": 2.2,
-      "d7": 12.9,
-      "d10": 17
+      "d1": 2.3,
+      "d7": 13,
+      "d10": 17.1
      },
      {
       "name": "Thompson Pass",
       "elevFt": 5500,
       "d1": 2,
-      "d7": 13,
-      "d10": 17.4
+      "d7": 12.8,
+      "d10": 17.2
      },
      {
       "name": "Stevens Peak ridges",
@@ -2144,8 +2144,8 @@
      }
     ],
     "daily": [
-     2.5,
-     6.7,
+     2.6,
+     6.6,
      1.2,
      3.3,
      0.1,
@@ -2156,7 +2156,7 @@
      1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.052Z"
+    "fetchedAt": "2026-12-23T22:42:51.975Z"
    }
   },
   {
@@ -2214,13 +2214,13 @@
    "snow": {
     "depthIn": 25,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
-    "change24hIn": 1,
+    "change24hIn": 0,
     "change7dIn": 5,
     "new48hIn": 3,
     "sweIn": 4.7,
-    "fetchedAt": "2026-12-23T22:00:37.095Z"
+    "fetchedAt": "2026-12-23T22:42:52.024Z"
    },
    "forecast": {
     "d1": {
@@ -2230,13 +2230,13 @@
      "models": 4
     },
     "d7": {
-     "in": 4.5,
-     "low": 3.9,
+     "in": 4.4,
+     "low": 3.7,
      "high": 5.7,
      "models": 4
     },
     "d10": {
-     "in": 16.2,
+     "in": 16.1,
      "low": 12.7,
      "high": 19.1,
      "models": 4
@@ -2263,8 +2263,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 4.1,
-      "d10": 15.3
+      "d7": 3.7,
+      "d10": 14.8
      }
     ],
     "spots": [
@@ -2272,27 +2272,27 @@
       "name": "Emigrant Summit",
       "elevFt": 7400,
       "d1": 0,
-      "d7": 4.5,
-      "d10": 15
+      "d7": 4.4,
+      "d10": 14.9
      },
      {
       "name": "Sherman Peak",
       "elevFt": 8500,
       "d1": 0,
-      "d7": 5,
-      "d10": 17.3
+      "d7": 4.9,
+      "d10": 17.2
      },
      {
       "name": "Paris Canyon",
       "elevFt": 7600,
       "d1": 0,
-      "d7": 4.1,
+      "d7": 4,
       "d10": 14
      }
     ],
     "daily": [
      0,
-     0.5,
+     0.4,
      0.9,
      2.5,
      0,
@@ -2303,7 +2303,7 @@
      3.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.095Z"
+    "fetchedAt": "2026-12-23T22:42:52.024Z"
    }
   },
   {
@@ -2371,13 +2371,13 @@
    "snow": {
     "depthIn": 37,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -1,
     "change7dIn": 0,
-    "new48hIn": 0,
+    "new48hIn": 1,
     "sweIn": 8.4,
-    "fetchedAt": "2026-12-23T22:00:37.136Z"
+    "fetchedAt": "2026-12-23T22:42:52.072Z"
    },
    "forecast": {
     "d1": {
@@ -2387,13 +2387,13 @@
      "models": 4
     },
     "d7": {
-     "in": 6.3,
+     "in": 6.1,
      "low": 4.3,
      "high": 8.3,
      "models": 4
     },
     "d10": {
-     "in": 21.6,
+     "in": 21.4,
      "low": 14.2,
      "high": 26.1,
      "models": 4
@@ -2420,8 +2420,8 @@
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 7.8,
-      "d10": 24.7
+      "d7": 6.8,
+      "d10": 23.7
      }
     ],
     "spots": [
@@ -2429,27 +2429,27 @@
       "name": "Tony Grove",
       "elevFt": 8400,
       "d1": 0,
-      "d7": 7.3,
-      "d10": 21.5
+      "d7": 7,
+      "d10": 21.2
      },
      {
       "name": "Franklin Basin",
       "elevFt": 8000,
       "d1": 0,
-      "d7": 6.3,
-      "d10": 20.8
+      "d7": 6.1,
+      "d10": 20.5
      },
      {
       "name": "Beaver Creek",
       "elevFt": 7900,
       "d1": 0,
-      "d7": 5.4,
-      "d10": 19.6
+      "d7": 5.2,
+      "d10": 19.5
      }
     ],
     "daily": [
      0,
-     0.9,
+     0.7,
      1.7,
      2.9,
      0,
@@ -2460,7 +2460,7 @@
      4.2
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.136Z"
+    "fetchedAt": "2026-12-23T22:42:52.072Z"
    }
   },
   {
@@ -2519,13 +2519,13 @@
    "snow": {
     "depthIn": 37,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": -2,
     "change7dIn": 2,
     "new48hIn": 3,
     "sweIn": 8,
-    "fetchedAt": "2026-12-23T22:00:37.177Z"
+    "fetchedAt": "2026-12-23T22:42:52.121Z"
    },
    "forecast": {
     "d1": {
@@ -2608,7 +2608,7 @@
      2.3
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.177Z"
+    "fetchedAt": "2026-12-23T22:42:52.121Z"
    }
   },
   {
@@ -2641,12 +2641,6 @@
      "lat": 40.85,
      "lon": -110.86,
      "elevFt": 8800
-    },
-    {
-     "name": "Mill Hollow",
-     "lat": 40.49,
-     "lon": -111.1,
-     "elevFt": 8900
     }
    ],
    "trailheads": [
@@ -2667,7 +2661,7 @@
     "label": "Trail map",
     "url": "https://utahdnr.maps.arcgis.com/apps/instant/basic/index.html?appid=0c803e9f99154123a654d427ddacbb5b"
    },
-   "rideElevFt": 9400,
+   "rideElevFt": 9500,
    "station": {
     "name": "Trial Lake",
     "triplet": "828:UT:SNTL",
@@ -2678,13 +2672,13 @@
    "snow": {
     "depthIn": 23,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": -1,
     "new48hIn": 1,
     "sweIn": 5,
-    "fetchedAt": "2026-12-23T22:00:37.221Z"
+    "fetchedAt": "2026-12-23T22:42:52.171Z"
    },
    "forecast": {
     "d1": {
@@ -2694,15 +2688,15 @@
      "models": 4
     },
     "d7": {
-     "in": 4.1,
+     "in": 4.2,
      "low": 2.6,
      "high": 5.6,
      "models": 4
     },
     "d10": {
-     "in": 23.6,
-     "low": 13.6,
-     "high": 36.8,
+     "in": 24,
+     "low": 13.4,
+     "high": 37.2,
      "models": 4
     },
     "byModel": [
@@ -2710,25 +2704,25 @@
       "model": "Euro",
       "d1": 0,
       "d7": 2.6,
-      "d10": 13.6
+      "d10": 13.4
      },
      {
       "model": "Euro AI",
       "d1": 0,
-      "d7": 5.6,
-      "d10": 16.9
+      "d7": 5.5,
+      "d10": 16.5
      },
      {
       "model": "GFS",
       "d1": 0,
-      "d7": 5.3,
-      "d10": 36.8
+      "d7": 5.6,
+      "d10": 37.2
      },
      {
       "model": "Canada",
       "d1": 0,
-      "d7": 3.5,
-      "d10": 24.7
+      "d7": 3.6,
+      "d10": 26.3
      }
     ],
     "spots": [
@@ -2759,29 +2753,163 @@
       "d1": 0,
       "d7": 3.7,
       "d10": 16.1
-     },
-     {
-      "name": "Mill Hollow",
-      "elevFt": 8900,
-      "d1": 0,
-      "d7": 3.9,
-      "d10": 21.8
      }
     ],
     "daily": [
      0,
      0.2,
      1.1,
-     1.7,
+     1.8,
      0,
      0,
      1.1,
-     7.5,
-     6.9,
+     7.8,
+     7,
+     5
+    ],
+    "startsAt": "2026-12-23T22:00Z",
+    "fetchedAt": "2026-12-23T22:42:52.170Z"
+   }
+  },
+  {
+   "id": "wolf-creek-ut",
+   "name": "Wolf Creek Pass / Mill Hollow",
+   "state": "UT",
+   "snowFactor": 0.87,
+   "snotel": "Wolf Creek Peak",
+   "spots": [
+    {
+     "name": "Wolf Creek Pass",
+     "lat": 40.4813,
+     "lon": -111.0327,
+     "elevFt": 9500
+    },
+    {
+     "name": "Mill Hollow",
+     "lat": 40.49,
+     "lon": -111.1,
+     "elevFt": 8900
+    }
+   ],
+   "trailheads": [
+    {
+     "name": "Nobletts Trailhead",
+     "lat": 40.54375,
+     "lon": -111.09481,
+     "elevFt": 7500,
+     "note": "SR-35, about 12 mi east of Francis; large lot"
+    },
+    {
+     "name": "Soapstone winter trailhead",
+     "lat": 40.58131,
+     "lon": -111.04833,
+     "note": "SR-150, MP 14.5; groomed to the pass via Cold Springs"
+    }
+   ],
+   "webcams": [
+    {
+     "label": "Wolf Creek Pass road cams",
+     "url": "https://udottraffic.utah.gov/cctv?search=Wolf%20Creek"
+    }
+   ],
+   "grooming": {
+    "label": "Grooming report",
+    "url": "https://grooming.snowut.com/soapstone"
+   },
+   "rideElevFt": 9200,
+   "station": {
+    "name": "Wolf Creek Peak",
+    "triplet": "1164:UT:SNTL",
+    "elevFt": 9770,
+    "kmFromSpots": 1,
+    "url": "https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1164"
+   },
+   "snow": {
+    "depthIn": 36,
+    "asOf": "2026-12-23",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
+    "source": "hourly",
+    "change24hIn": 3,
+    "change7dIn": 5,
+    "new48hIn": 5,
+    "sweIn": 6.5,
+    "fetchedAt": "2026-12-23T22:42:52.217Z"
+   },
+   "forecast": {
+    "d1": {
+     "in": 0,
+     "low": -0.1,
+     "high": 0,
+     "models": 4
+    },
+    "d7": {
+     "in": 3.3,
+     "low": 1.7,
+     "high": 5.8,
+     "models": 4
+    },
+    "d10": {
+     "in": 20.2,
+     "low": 14.2,
+     "high": 31,
+     "models": 4
+    },
+    "byModel": [
+     {
+      "model": "Euro",
+      "d1": 0,
+      "d7": 2.4,
+      "d10": 14.2
+     },
+     {
+      "model": "Euro AI",
+      "d1": -0.1,
+      "d7": 5.8,
+      "d10": 17.6
+     },
+     {
+      "model": "GFS",
+      "d1": 0,
+      "d7": 3.3,
+      "d10": 31
+     },
+     {
+      "model": "Canada",
+      "d1": 0,
+      "d7": 1.7,
+      "d10": 14.4
+     }
+    ],
+    "spots": [
+     {
+      "name": "Wolf Creek Pass",
+      "elevFt": 9500,
+      "d1": 0,
+      "d7": 2.9,
+      "d10": 18.3
+     },
+     {
+      "name": "Mill Hollow",
+      "elevFt": 8900,
+      "d1": 0,
+      "d7": 3.7,
+      "d10": 20.4
+     }
+    ],
+    "daily": [
+     0,
+     0.1,
+     0.9,
+     1.1,
+     0,
+     0,
+     1.2,
+     6.6,
+     5.2,
      5.1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.221Z"
+    "fetchedAt": "2026-12-23T22:42:52.217Z"
    }
   },
   {
@@ -2850,13 +2978,13 @@
    "snow": {
     "depthIn": 17,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 3,
-    "new48hIn": 2,
+    "new48hIn": 1,
     "sweIn": 3.2,
-    "fetchedAt": "2026-12-23T22:00:37.264Z"
+    "fetchedAt": "2026-12-23T22:42:52.267Z"
    },
    "forecast": {
     "d1": {
@@ -2946,7 +3074,7 @@
      3.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.264Z"
+    "fetchedAt": "2026-12-23T22:42:52.267Z"
    }
   },
   {
@@ -3010,7 +3138,7 @@
     "change7dIn": 6,
     "new48hIn": 5,
     "sweIn": 6.9,
-    "fetchedAt": "2026-12-23T22:00:37.306Z"
+    "fetchedAt": "2026-12-23T22:42:52.315Z"
    },
    "forecast": {
     "d1": {
@@ -3093,7 +3221,7 @@
      6.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.306Z"
+    "fetchedAt": "2026-12-23T22:42:52.315Z"
    }
   },
   {
@@ -3156,13 +3284,13 @@
    "snow": {
     "depthIn": 22,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 0,
     "new48hIn": 5,
     "sweIn": 4.6,
-    "fetchedAt": "2026-12-23T22:00:37.348Z"
+    "fetchedAt": "2026-12-23T22:42:52.363Z"
    },
    "forecast": {
     "d1": {
@@ -3245,7 +3373,7 @@
      1.9
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.348Z"
+    "fetchedAt": "2026-12-23T22:42:52.363Z"
    }
   },
   {
@@ -3304,13 +3432,13 @@
    "snow": {
     "depthIn": 7,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": -3,
     "new48hIn": 1,
     "sweIn": 0.8,
-    "fetchedAt": "2026-12-23T22:00:37.388Z"
+    "fetchedAt": "2026-12-23T22:42:52.412Z"
    },
    "forecast": {
     "d1": {
@@ -3393,7 +3521,7 @@
      1.1
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.388Z"
+    "fetchedAt": "2026-12-23T22:42:52.412Z"
    }
   },
   {
@@ -3458,31 +3586,31 @@
    "snow": {
     "depthIn": 17,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 0,
     "change7dIn": 1,
     "new48hIn": 3,
     "sweIn": 3.5,
-    "fetchedAt": "2026-12-23T22:00:37.430Z"
+    "fetchedAt": "2026-12-23T22:42:52.461Z"
    },
    "forecast": {
     "d1": {
      "in": 0.3,
      "low": 0.2,
-     "high": 0.4,
+     "high": 0.5,
      "models": 4
     },
     "d7": {
      "in": 2.6,
      "low": 1.4,
-     "high": 4.7,
+     "high": 4.8,
      "models": 4
     },
     "d10": {
      "in": 6.6,
      "low": 2.6,
-     "high": 11.9,
+     "high": 12,
      "models": 4
     },
     "byModel": [
@@ -3500,9 +3628,9 @@
      },
      {
       "model": "GFS",
-      "d1": 0.4,
-      "d7": 4.7,
-      "d10": 11.9
+      "d1": 0.5,
+      "d7": 4.8,
+      "d10": 12
      },
      {
       "model": "Canada",
@@ -3515,9 +3643,9 @@
      {
       "name": "Vail Pass summit",
       "elevFt": 10700,
-      "d1": 0.3,
-      "d7": 2.7,
-      "d10": 6.2
+      "d1": 0.4,
+      "d7": 2.9,
+      "d10": 6.3
      },
      {
       "name": "Shrine Pass",
@@ -3529,9 +3657,9 @@
      {
       "name": "Ptarmigan Hill",
       "elevFt": 11800,
-      "d1": 0.4,
-      "d7": 2.9,
-      "d10": 6.8
+      "d1": 0.5,
+      "d7": 3,
+      "d10": 6.9
      },
      {
       "name": "Camp Hale",
@@ -3554,7 +3682,7 @@
      2.2
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.430Z"
+    "fetchedAt": "2026-12-23T22:42:52.461Z"
    }
   },
   {
@@ -3611,13 +3739,13 @@
    "snow": {
     "depthIn": 22,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 1,
     "change7dIn": 0,
     "new48hIn": 2,
     "sweIn": 4.2,
-    "fetchedAt": "2026-12-23T22:00:37.470Z"
+    "fetchedAt": "2026-12-23T22:42:52.510Z"
    },
    "forecast": {
     "d1": {
@@ -3700,7 +3828,7 @@
      4.7
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.470Z"
+    "fetchedAt": "2026-12-23T22:42:52.510Z"
    }
   },
   {
@@ -3764,13 +3892,13 @@
    "snow": {
     "depthIn": 47,
     "asOf": "2026-12-23",
-    "asOfTime": "2026-12-23T21:00:00.000Z",
+    "asOfTime": "2026-12-23T22:00:00.000Z",
     "source": "hourly",
     "change24hIn": 1,
     "change7dIn": 6,
     "new48hIn": 7,
     "sweIn": 13,
-    "fetchedAt": "2026-12-23T22:00:37.511Z"
+    "fetchedAt": "2026-12-23T22:42:52.559Z"
    },
    "forecast": {
     "d1": {
@@ -3853,7 +3981,7 @@
      4.8
     ],
     "startsAt": "2026-12-23T22:00Z",
-    "fetchedAt": "2026-12-23T22:00:37.511Z"
+    "fetchedAt": "2026-12-23T22:42:52.559Z"
    }
   }
  ]
